@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - Silk & Grace</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo">🪡 Silk & Grace</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="services.html">Collections</a></li>
+      <li><a href="location.html">Store</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+      <button class="cart-btn" onclick="openCart()">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <h1>Our Story</h1>
+    <p>Weaving tradition and elegance since 1998</p>
+  </section>
+
+  <section class="about-section">
+    <div class="about-grid">
+      <div class="about-image">
+        <div class="about-img-placeholder"><span>🧵</span></div>
+      </div>
+      <div class="about-text">
+        <h2>Celebrating the Art of the Saree</h2>
+        <p>Silk & Grace was founded in 1998 by Kavitha Rajan, a textile enthusiast with a passion for preserving India's rich weaving heritage. What started as a small boutique in Chennai has grown into one of India's most trusted saree brands.</p>
+        <p>We work directly with over 200 master weavers from Kanchipuram, Varanasi, Chanderi, and Patan to bring you authentic, handcrafted sarees at fair prices — ensuring artisans are paid what they deserve.</p>
+        <p>Every saree in our collection tells a story — of tradition, skill, and the hands that created it.</p>
+        <div class="about-stats">
+          <div class="stat"><span>25+</span><p>Years</p></div>
+          <div class="stat"><span>200+</span><p>Weavers</p></div>
+          <div class="stat"><span>50,000+</span><p>Happy Customers</p></div>
+          <div class="stat"><span>15+</span><p>States</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="values-section">
+    <h2>Why Choose Silk & Grace</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <span>🧵</span>
+        <h3>100% Authentic</h3>
+        <p>Every saree comes with a certificate of authenticity and GI tag where applicable.</p>
+      </div>
+      <div class="value-card">
+        <span>🤝</span>
+        <h3>Weaver-Direct</h3>
+        <p>We buy directly from artisans, ensuring fair wages and sustainable livelihoods.</p>
+      </div>
+      <div class="value-card">
+        <span>🌿</span>
+        <h3>Eco-Friendly</h3>
+        <p>Our packaging is 100% recyclable and we support natural dye practices.</p>
+      </div>
+      <div class="value-card">
+        <span>💎</span>
+        <h3>Premium Quality</h3>
+        <p>Each piece undergoes strict quality checks before it reaches your doorstep.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="team-section">
+    <h2>Meet the Team</h2>
+    <p class="section-sub">Passionate people behind every beautiful saree</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👩</div>
+        <h4>Kavitha Rajan</h4>
+        <p>Founder & CEO</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩‍💼</div>
+        <h4>Deepa Krishnan</h4>
+        <p>Head of Design</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨‍💻</div>
+        <h4>Arjun Nair</h4>
+        <p>Operations Manager</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩‍🎨</div>
+        <h4>Sunita Patel</h4>
+        <p>Quality & Sourcing</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>🪡 Silk & Grace</h4>
+        <p>Premium sarees crafted with love and tradition, delivered to your doorstep.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Collections</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Return & Refund</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>📞 +91 98765 43210</p>
+        <p>📧 hello@silkandgrace.in</p>
+        <p>📍 Chennai, Tamil Nadu</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Silk & Grace. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button onclick="closeCart()" class="cart-close">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <span>🛒</span>
+        <p>Your cart is empty</p>
+        <a href="services.html" class="btn-primary" onclick="closeCart()">Start Shopping</a>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total"><span>Total:</span><span id="cartTotal">₹0</span></div>
+      <div class="cart-subtotal-info"><small id="cartSavings"></small></div>
+      <a href="contact.html" class="btn-primary btn-full" onclick="closeCart()">Proceed to Checkout</a>
+      <button class="btn-outline btn-full" onclick="clearCart()">Clear Cart</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

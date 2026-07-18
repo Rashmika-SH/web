@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact & Checkout - Silk & Grace</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo">🪡 Silk & Grace</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Collections</a></li>
+      <li><a href="location.html">Store</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+      <button class="cart-btn" onclick="openCart()">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <h1>Contact & Checkout</h1>
+    <p>We're here to help — reach out anytime</p>
+  </section>
+
+  <section class="checkout-section">
+    <div class="checkout-grid">
+
+      <!-- ORDER SUMMARY -->
+      <div class="order-summary">
+        <h2>Order Summary</h2>
+        <div id="checkoutItems">
+          <p class="empty-checkout">Your cart is empty. <a href="services.html">Start shopping →</a></p>
+        </div>
+        <div class="order-totals" id="checkoutTotals"></div>
+      </div>
+
+      <!-- CHECKOUT FORM -->
+      <div class="checkout-form-wrap">
+
+        <!-- Step indicators -->
+        <div class="co-steps">
+          <div class="co-step active" id="coStep1"><span>1</span> Shipping</div>
+          <div class="co-step-line"></div>
+          <div class="co-step" id="coStep2"><span>2</span> Payment</div>
+        </div>
+
+        <!-- STEP 1: Shipping -->
+        <div id="shippingStep">
+          <h2>Shipping Details</h2>
+          <form class="checkout-form" id="shippingForm" onsubmit="goToPaymentStep(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="checkoutFirstName">First Name *</label>
+                <input type="text" id="checkoutFirstName" placeholder="Priya" required />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name *</label>
+                <input type="text" id="lname" placeholder="Sharma" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="checkoutEmail">Email Address *</label>
+              <input type="email" id="checkoutEmail" placeholder="priya@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" placeholder="+91 98765 43210" required />
+            </div>
+            <div class="form-group">
+              <label for="address">Street Address *</label>
+              <input type="text" id="address" placeholder="House No., Street Name" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="city">City *</label>
+                <input type="text" id="city" placeholder="Chennai" required />
+              </div>
+              <div class="form-group">
+                <label for="state">State *</label>
+                <select id="state" required>
+                  <option value="" disabled selected>Select state</option>
+                  <option>Tamil Nadu</option><option>Karnataka</option>
+                  <option>Maharashtra</option><option>Andhra Pradesh</option>
+                  <option>Telangana</option><option>Kerala</option>
+                  <option>Gujarat</option><option>Rajasthan</option>
+                  <option>Delhi</option><option>West Bengal</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="pincode">PIN Code *</label>
+              <input type="text" id="pincode" placeholder="600001" maxlength="6" required />
+            </div>
+            <div class="form-group">
+              <label for="notes">Order Notes (Optional)</label>
+              <textarea id="notes" rows="2" placeholder="Special instructions or gift message..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-full">Continue to Payment →</button>
+          </form>
+        </div>
+
+        <!-- STEP 2: Payment (hidden until step 1 done) -->
+        <div id="paymentStep" style="display:none;">
+          <h2>Choose Payment Method</h2>
+
+          <div class="payment-options">
+            <label class="pay-option" id="optUPI">
+              <input type="radio" name="payMethod" value="upi" checked onchange="switchPayMethod('upi')" />
+              <span>📱 UPI / GPay / PhonePe</span>
+            </label>
+            <label class="pay-option" id="optCard">
+              <input type="radio" name="payMethod" value="card" onchange="switchPayMethod('card')" />
+              <span>💳 Credit / Debit Card</span>
+            </label>
+            <label class="pay-option" id="optCOD">
+              <input type="radio" name="payMethod" value="cod" onchange="switchPayMethod('cod')" />
+              <span>💵 Cash on Delivery</span>
+            </label>
+            <label class="pay-option" id="optEMI">
+              <input type="radio" name="payMethod" value="emi" onchange="switchPayMethod('emi')" />
+              <span>📅 EMI — 0% for 3 months</span>
+            </label>
+          </div>
+
+          <!-- UPI details -->
+          <div id="upiDetails" class="pay-detail-box">
+            <div class="form-group">
+              <label>UPI ID</label>
+              <input type="text" id="upiId" placeholder="yourname@upi" />
+            </div>
+            <div class="upi-apps">
+              <button type="button" class="upi-app-btn" onclick="selectUpiApp(this)">GPay</button>
+              <button type="button" class="upi-app-btn" onclick="selectUpiApp(this)">PhonePe</button>
+              <button type="button" class="upi-app-btn" onclick="selectUpiApp(this)">Paytm</button>
+              <button type="button" class="upi-app-btn" onclick="selectUpiApp(this)">BHIM</button>
+            </div>
+          </div>
+
+          <!-- Card details -->
+          <div id="cardDetails" class="pay-detail-box" style="display:none;">
+            <div class="form-group">
+              <label>Cardholder Name</label>
+              <input type="text" id="cardName" placeholder="Name on card" />
+            </div>
+            <div class="form-group">
+              <label>Card Number</label>
+              <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Expiry</label>
+                <input type="text" id="expiry" placeholder="MM / YY" maxlength="7" oninput="fmtExpiry(this)" />
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="password" id="cvv" placeholder="•••" maxlength="3" />
+              </div>
+            </div>
+          </div>
+
+          <!-- COD details -->
+          <div id="codDetails" class="pay-detail-box" style="display:none;">
+            <div class="cod-info-box">
+              <span>💵</span>
+              <p>Pay when your order arrives at your doorstep. A convenience fee of <strong>₹49</strong> applies for COD orders.</p>
+            </div>
+          </div>
+
+          <!-- EMI details -->
+          <div id="emiDetails" class="pay-detail-box" style="display:none;">
+            <div class="cod-info-box">
+              <span>📅</span>
+              <p>Split your payment into <strong>3 easy monthly instalments</strong> at 0% interest. Select your bank card at the next step.</p>
+            </div>
+            <div class="form-group" style="margin-top:1rem;">
+              <label>Select Bank</label>
+              <select id="emiBank">
+                <option value="" disabled selected>Choose your bank</option>
+                <option>HDFC Bank</option><option>ICICI Bank</option>
+                <option>SBI</option><option>Axis Bank</option>
+                <option>Kotak Bank</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pay-step-actions">
+            <button class="btn-outline" onclick="backToShipping()">← Back</button>
+            <button class="btn-primary" onclick="placeOrder()">Place Order 🛒</button>
+          </div>
+          <p class="secure-note">🔒 Payments are 100% secure and encrypted</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT INFO -->
+  <section class="contact-info-section">
+    <h2>Get in Touch</h2>
+    <div class="contact-info-grid">
+      <div class="ci-card">
+        <span>📞</span>
+        <h4>Call Us</h4>
+        <p>+91 98765 43210</p>
+        <p>Mon–Sat, 9am – 7pm</p>
+      </div>
+      <div class="ci-card">
+        <span>📧</span>
+        <h4>Email Us</h4>
+        <p>hello@silkandgrace.in</p>
+        <p>Reply within 24 hours</p>
+      </div>
+      <div class="ci-card">
+        <span>💬</span>
+        <h4>WhatsApp</h4>
+        <p>+91 98765 43210</p>
+        <p>Chat with us instantly</p>
+      </div>
+      <div class="ci-card">
+        <span>📍</span>
+        <h4>Visit Us</h4>
+        <p>12, T. Nagar Main Road</p>
+        <p>Chennai — 600017</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAYMENT PROCESSING OVERLAY -->
+  <div class="processing-overlay" id="processingOverlay">
+    <div class="processing-box">
+      <div class="spinner"></div>
+      <p>Processing your payment...</p>
+    </div>
+  </div>
+
+  <!-- SUCCESS CONFIRMATION MODAL -->
+  <div class="confirm-modal-overlay" id="confirmOverlay"></div>
+  <div class="confirm-modal" id="confirmModal">
+    <div class="confirm-success-icon">✓</div>
+    <h2>Order Confirmed!</h2>
+    <p class="confirm-sub">Thank you, <strong id="orderName"></strong>! Your sarees are on their way 🎉</p>
+    <div class="confirm-details">
+      <div class="confirm-row"><span>Order ID</span><strong id="orderIdDisplay"></strong></div>
+      <div class="confirm-row"><span>Email</span><strong id="orderEmail"></strong></div>
+      <div class="confirm-row"><span>Payment</span><strong id="orderPayMethod"></strong></div>
+      <div class="confirm-row"><span>Amount Paid</span><strong id="orderAmount"></strong></div>
+      <div class="confirm-row"><span>Delivery</span><strong>3–5 Business Days</strong></div>
+    </div>
+    <p class="confirm-note">A confirmation has been sent to your email address.</p>
+    <div class="confirm-actions">
+      <button onclick="closeConfirmModal()" class="btn-primary">Continue Shopping</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>🪡 Silk & Grace</h4>
+        <p>Premium sarees crafted with love and tradition, delivered to your doorstep.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Collections</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Return & Refund</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>📞 +91 98765 43210</p>
+        <p>📧 hello@silkandgrace.in</p>
+        <p>📍 Chennai, Tamil Nadu</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Silk & Grace. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button onclick="closeCart()" class="cart-close">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <span>🛒</span>
+        <p>Your cart is empty</p>
+        <a href="services.html" class="btn-primary" onclick="closeCart()">Start Shopping</a>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total"><span>Total:</span><span id="cartTotal">₹0</span></div>
+      <div class="cart-subtotal-info"><small id="cartSavings"></small></div>
+      <a href="contact.html" class="btn-primary btn-full" onclick="closeCart()">Proceed to Checkout</a>
+      <button class="btn-outline btn-full" onclick="clearCart()">Clear Cart</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment - Celestial Insights</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="sarees.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-logo">✦ Celestial Insights</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="sarees.html">Sarees</a></li>
+      <li><a href="location.html">Location</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="cart-btn" id="cartIcon">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="theme-toggle" onclick="toggleTheme()">☀️</button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <h1>Checkout</h1>
+    <p>Complete your order securely</p>
+  </section>
+
+  <section class="payment-section">
+    <div class="payment-grid">
+
+      <!-- Left: Order Summary -->
+      <div class="order-summary">
+        <h2>Order Summary</h2>
+        <div id="orderItems"></div>
+        <div class="order-totals" id="orderTotals"></div>
+      </div>
+
+      <!-- Right: Payment Form -->
+      <div class="payment-form-wrap">
+        <h2>Payment Details</h2>
+
+        <!-- Steps -->
+        <div class="steps">
+          <div class="step active" id="step1Dot"><span>1</span><p>Shipping</p></div>
+          <div class="step-line"></div>
+          <div class="step" id="step2Dot"><span>2</span><p>Payment</p></div>
+          <div class="step-line"></div>
+          <div class="step" id="step3Dot"><span>3</span><p>Confirm</p></div>
+        </div>
+
+        <!-- Step 1: Shipping -->
+        <div id="stepShipping" class="form-step">
+          <h3>Shipping Information</h3>
+          <form id="shippingForm" onsubmit="goToPayment(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" id="firstName" placeholder="Priya" required />
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" id="lastName" placeholder="Sharma" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="payEmail" placeholder="priya@email.com" required />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="phone" placeholder="+91 98765 43210" required />
+            </div>
+            <div class="form-group">
+              <label>Street Address</label>
+              <input type="text" id="address" placeholder="123 Main Street, Apt 4" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>City</label>
+                <input type="text" id="city" placeholder="Mumbai" required />
+              </div>
+              <div class="form-group">
+                <label>State</label>
+                <input type="text" id="state" placeholder="Maharashtra" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>PIN Code</label>
+                <input type="text" id="pin" placeholder="400001" required maxlength="6" />
+              </div>
+              <div class="form-group">
+                <label>Country</label>
+                <input type="text" id="country" value="India" required />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary btn-full">Continue to Payment →</button>
+          </form>
+        </div>
+
+        <!-- Step 2: Payment -->
+        <div id="stepPayment" class="form-step" style="display:none;">
+          <h3>Payment Method</h3>
+          <div class="payment-methods">
+            <label class="pay-method active" id="methodCard">
+              <input type="radio" name="method" value="card" checked onchange="switchMethod('card')" />
+              💳 Credit / Debit Card
+            </label>
+            <label class="pay-method" id="methodUPI">
+              <input type="radio" name="method" value="upi" onchange="switchMethod('upi')" />
+              📱 UPI
+            </label>
+            <label class="pay-method" id="methodCOD">
+              <input type="radio" name="method" value="cod" onchange="switchMethod('cod')" />
+              💵 Cash on Delivery
+            </label>
+          </div>
+
+          <!-- Card Details -->
+          <div id="cardDetails">
+            <div class="form-group">
+              <label>Cardholder Name</label>
+              <input type="text" id="cardName" placeholder="Name on card" />
+            </div>
+            <div class="form-group">
+              <label>Card Number</label>
+              <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Expiry Date</label>
+                <input type="text" id="expiry" placeholder="MM / YY" maxlength="7" oninput="formatExpiry(this)" />
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="password" id="cvv" placeholder="•••" maxlength="3" />
+              </div>
+            </div>
+          </div>
+
+          <!-- UPI Details -->
+          <div id="upiDetails" style="display:none;">
+            <div class="form-group">
+              <label>UPI ID</label>
+              <input type="text" id="upiId" placeholder="yourname@upi" />
+            </div>
+            <div class="upi-apps">
+              <button type="button" class="upi-app" onclick="selectUPI(this)">GPay</button>
+              <button type="button" class="upi-app" onclick="selectUPI(this)">PhonePe</button>
+              <button type="button" class="upi-app" onclick="selectUPI(this)">Paytm</button>
+              <button type="button" class="upi-app" onclick="selectUPI(this)">BHIM</button>
+            </div>
+          </div>
+
+          <!-- COD Details -->
+          <div id="codDetails" style="display:none;">
+            <div class="cod-info">
+              <span>💵</span>
+              <p>Pay when your saree arrives at your doorstep. A small COD convenience fee of ₹49 applies.</p>
+            </div>
+          </div>
+
+          <div class="pay-actions">
+            <button class="btn-outline" onclick="goBackToShipping()">← Back</button>
+            <button class="btn-primary" onclick="placeOrder()">Place Order ✦</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Confirmation -->
+        <div id="stepConfirm" class="form-step" style="display:none;">
+          <div class="order-success">
+            <div class="success-circle">✓</div>
+            <h3>Order Placed!</h3>
+            <p>Thank you, <strong id="confirmName"></strong>! Your sarees are on their way.</p>
+            <div class="order-id">Order ID: <span id="orderId"></span></div>
+            <p class="confirm-note">A confirmation will be sent to <span id="confirmEmail"></span></p>
+            <div class="confirm-actions">
+              <a href="sarees.html" class="btn-primary">Continue Shopping</a>
+              <a href="index.html" class="btn-outline">Back to Home</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>✦ Celestial Insights &copy; 2026 — All Rights Reserved</p>
+    <p>Made with ☽ and stardust</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="sarees.js"></script>
+</body>
+</html>

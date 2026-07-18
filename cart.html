@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart - Celestial Insights</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="sarees.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-logo">✦ Celestial Insights</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="sarees.html">Sarees</a></li>
+      <li><a href="location.html">Location</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="cart-btn active" id="cartIcon">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="theme-toggle" onclick="toggleTheme()">☀️</button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <h1>Your Cart</h1>
+    <p>Review your selections before checkout</p>
+  </section>
+
+  <section class="cart-section">
+    <div class="cart-container">
+      <div class="cart-items" id="cartItems">
+        <!-- Populated by JS -->
+      </div>
+      <div class="cart-summary" id="cartSummary">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+    <div class="empty-cart" id="emptyCart" style="display:none;">
+      <span>🛒</span>
+      <h3>Your cart is empty</h3>
+      <p>Go pick some beautiful sarees!</p>
+      <a href="sarees.html" class="btn-primary">Browse Sarees</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>✦ Celestial Insights &copy; 2026 — All Rights Reserved</p>
+    <p>Made with ☽ and stardust</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="sarees.js"></script>
+</body>
+</html>

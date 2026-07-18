@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Store Location - Silk & Grace</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo">🪡 Silk & Grace</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Collections</a></li>
+      <li><a href="location.html" class="active">Store</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+      <button class="cart-btn" onclick="openCart()">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <h1>Visit Our Store</h1>
+    <p>Experience the beauty of our sarees in person</p>
+  </section>
+
+  <section class="location-section">
+    <div class="location-grid">
+      <div class="location-info">
+        <h2>Our Flagship Store</h2>
+        <div class="info-item">
+          <span class="info-icon">📍</span>
+          <div>
+            <h4>Address</h4>
+            <p>12, T. Nagar Main Road<br/>Opposite Panagal Park<br/>Chennai, Tamil Nadu — 600017</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">🕐</span>
+          <div>
+            <h4>Store Hours</h4>
+            <p>Monday – Saturday: 10am – 8pm<br/>Sunday: 11am – 6pm<br/>All public holidays: 11am – 5pm</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">📞</span>
+          <div>
+            <h4>Phone</h4>
+            <p>+91 98765 43210<br/>+91 44 2434 5678</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">🌐</span>
+          <div>
+            <h4>Online Shopping</h4>
+            <p>Shop 24/7 on our website.<br/>Pan-India delivery available.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">💳</span>
+          <div>
+            <h4>Payment Methods</h4>
+            <p>Cash, Cards, UPI, EMI options<br/>GPay, PhonePe, Paytm accepted</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-placeholder">
+        <div class="map-inner">
+          <span>🗺️</span>
+          <h4>Silk & Grace Flagship Store</h4>
+          <p>12, T. Nagar Main Road</p>
+          <p>Chennai, Tamil Nadu 600017</p>
+          <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn-primary">Get Directions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OTHER BRANCHES -->
+  <section class="branches-section">
+    <h2>Our Other Branches</h2>
+    <div class="branches-grid">
+      <div class="branch-card">
+        <h4>🏬 Coimbatore</h4>
+        <p>45, RS Puram, Coimbatore — 641002</p>
+        <p>📞 +91 98400 12345</p>
+        <p>Mon–Sat: 10am – 7:30pm</p>
+      </div>
+      <div class="branch-card">
+        <h4>🏬 Bengaluru</h4>
+        <p>22, Commercial Street, Bengaluru — 560001</p>
+        <p>📞 +91 98450 67890</p>
+        <p>Mon–Sat: 10am – 8pm</p>
+      </div>
+      <div class="branch-card">
+        <h4>🏬 Hyderabad</h4>
+        <p>8, Laad Bazaar, Charminar, Hyderabad — 500002</p>
+        <p>📞 +91 98490 11223</p>
+        <p>Mon–Sat: 10am – 7pm</p>
+      </div>
+      <div class="branch-card">
+        <h4>🏬 Mumbai</h4>
+        <p>14, Zaveri Bazaar, Mumbai — 400002</p>
+        <p>📞 +91 98200 44556</p>
+        <p>Mon–Sat: 10am – 8pm</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- IN STORE SERVICES -->
+  <section class="instore-section">
+    <h2>In-Store Services</h2>
+    <div class="instore-grid">
+      <div class="instore-card">
+        <span>👗</span>
+        <h3>Draping Demo</h3>
+        <p>Get a free saree draping demonstration by our experts when you visit the store.</p>
+      </div>
+      <div class="instore-card">
+        <span>🎁</span>
+        <h3>Gift Wrapping</h3>
+        <p>Complimentary premium gift wrapping for all purchases above ₹1,999.</p>
+      </div>
+      <div class="instore-card">
+        <span>✂️</span>
+        <h3>Blouse Stitching</h3>
+        <p>Same-day blouse stitching service available at our flagship Chennai store.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>🪡 Silk & Grace</h4>
+        <p>Premium sarees crafted with love and tradition, delivered to your doorstep.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Collections</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Return & Refund</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>📞 +91 98765 43210</p>
+        <p>📧 hello@silkandgrace.in</p>
+        <p>📍 Chennai, Tamil Nadu</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Silk & Grace. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button onclick="closeCart()" class="cart-close">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <span>🛒</span>
+        <p>Your cart is empty</p>
+        <a href="services.html" class="btn-primary" onclick="closeCart()">Start Shopping</a>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total"><span>Total:</span><span id="cartTotal">₹0</span></div>
+      <div class="cart-subtotal-info"><small id="cartSavings"></small></div>
+      <a href="contact.html" class="btn-primary btn-full" onclick="closeCart()">Proceed to Checkout</a>
+      <button class="btn-outline btn-full" onclick="clearCart()">Clear Cart</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

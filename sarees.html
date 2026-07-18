@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saree Collection - Celestial Insights</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="sarees.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-logo">✦ Celestial Insights</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="sarees.html" class="active">Sarees</a></li>
+      <li><a href="location.html">Location</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="cart-btn" id="cartIcon">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="theme-toggle" onclick="toggleTheme()">☀️</button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <h1>Saree Collection</h1>
+    <p>Handpicked celestial weaves for every occasion</p>
+  </section>
+
+  <section class="sarees-section">
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterSarees('all', this)">All</button>
+      <button class="filter-btn" onclick="filterSarees('silk', this)">Silk</button>
+      <button class="filter-btn" onclick="filterSarees('cotton', this)">Cotton</button>
+      <button class="filter-btn" onclick="filterSarees('chiffon', this)">Chiffon</button>
+      <button class="filter-btn" onclick="filterSarees('banarasi', this)">Banarasi</button>
+    </div>
+
+    <div class="saree-grid" id="sareeGrid"></div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">✓ Added to cart!</div>
+
+  <footer>
+    <p>✦ Celestial Insights &copy; 2026 — All Rights Reserved</p>
+    <p>Made with ☽ and stardust</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="sarees.js"></script>
+</body>
+</html>
